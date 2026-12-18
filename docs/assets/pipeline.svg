@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640" role="img" aria-label="Postroom pipeline: sources are ingested, clustered, scored and shortlisted; you pick a story; Postroom researches, drafts and makes images; you approve; it publishes to your blog and socials; metrics improve scoring and feed a weekly newsletter that you approve before it is sent.">
+<style>.s{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}</style>
+<rect width="1400" height="640" rx="24" fill="#F2F1EC"/>
+<text x="1352" y="62" class="m" font-size="12" font-weight="700" fill="#6F6D68" letter-spacing="2" text-anchor="end">FIND</text>
+<rect x="48" y="80" width="0" height="0"/>
+<rect x="48" y="80" width="0" height="0"/>
+<rect x="48" y="80" width="0" height="0"/>
+<rect x="48" y="80" width="0" height="0"/>
+<rect x="48" y="72" width="190" height="32" rx="16" fill="#FFFFFF" stroke="#DCD9CF"/>
+<text x="143" y="93" class="s" font-size="14" fill="#0D0D12" text-anchor="middle">RSS and blogs</text>
+<rect x="48" y="112" width="190" height="32" rx="16" fill="#FFFFFF" stroke="#DCD9CF"/>
+<text x="143" y="133" class="s" font-size="14" fill="#0D0D12" text-anchor="middle">Reddit / HN</text>
+<rect x="48" y="152" width="190" height="32" rx="16" fill="#FFFFFF" stroke="#DCD9CF"/>
+<text x="143" y="173" class="s" font-size="14" fill="#0D0D12" text-anchor="middle">Newsletters</text>
+<rect x="48" y="192" width="190" height="32" rx="16" fill="#FFFFFF" stroke="#DCD9CF"/>
+<text x="143" y="213" class="s" font-size="14" fill="#0D0D12" text-anchor="middle">Links you share</text>
+<rect x="290" y="88.0" width="190" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="385.0" y="126.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Ingest</text>
+<text x="385.0" y="148.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">fetch and dedupe</text>
+<rect x="520" y="88.0" width="190" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="615.0" y="126.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Cluster</text>
+<text x="615.0" y="148.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">group by meaning</text>
+<rect x="750" y="88.0" width="190" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="845.0" y="126.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Score</text>
+<text x="845.0" y="148.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">against your profile</text>
+<rect x="980" y="88.0" width="190" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="1075.0" y="126.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Shortlist</text>
+<text x="1075.0" y="148.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">best stories first</text>
+<rect x="1210" y="88.0" width="142" height="88" rx="16" fill="#E4FF3B" stroke="#0D0D12" stroke-width="1.5"/>
+<text x="1281.0" y="138.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">You pick</text>
+<line x1="244" y1="132" x2="284" y2="132" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M280 126 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="486" y1="132" x2="514" y2="132" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M510 126 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="716" y1="132" x2="744" y2="132" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M740 126 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="946" y1="132" x2="974" y2="132" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M970 126 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1176" y1="132" x2="1204" y2="132" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M1200 126 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1352" y="282" class="m" font-size="12" font-weight="700" fill="#6F6D68" letter-spacing="2" text-anchor="end">MAKE AND PUBLISH</text>
+<rect x="48" y="308.0" width="180" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="138.0" y="346.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Research</text>
+<text x="138.0" y="368.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">facts with sources</text>
+<rect x="268" y="308.0" width="180" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="358.0" y="346.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Draft</text>
+<text x="358.0" y="368.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">article and socials</text>
+<rect x="488" y="308.0" width="180" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="578.0" y="346.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Images</text>
+<text x="578.0" y="368.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">banner and carousel</text>
+<rect x="708" y="308.0" width="180" height="88" rx="16" fill="#2340FF" stroke="#2340FF" stroke-width="1"/>
+<text x="798.0" y="346.0" class="s" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">You approve</text>
+<text x="798.0" y="368.0" class="s" font-size="13" fill="#DCE1FF" text-anchor="middle">one tap, hash-locked</text>
+<rect x="928" y="308.0" width="180" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="1018.0" y="346.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Blog</text>
+<text x="1018.0" y="368.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">commit to your site</text>
+<rect x="1148" y="308.0" width="204" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="1250.0" y="346.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Socials</text>
+<text x="1250.0" y="368.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">LinkedIn · X · Threads · IG</text>
+<line x1="234" y1="352" x2="262" y2="352" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M258 346 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="454" y1="352" x2="482" y2="352" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M478 346 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="674" y1="352" x2="702" y2="352" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M698 346 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="894" y1="352" x2="922" y2="352" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M918 346 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1114" y1="352" x2="1142" y2="352" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M1138 346 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1281.0 182.0 V242.0 H138.0 V300.0" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132.0 296.0 l6 8 l6 -8" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1352" y="502" class="m" font-size="12" font-weight="700" fill="#6F6D68" letter-spacing="2" text-anchor="end">LEARN</text>
+<rect x="48" y="518.0" width="220" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="158.0" y="556.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Metrics</text>
+<text x="158.0" y="578.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">views, likes, clicks</text>
+<rect x="328" y="518.0" width="220" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="438.0" y="556.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Better scoring</text>
+<text x="438.0" y="578.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">tunes the shortlist</text>
+<rect x="608" y="518.0" width="220" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="718.0" y="556.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Weekly newsletter</text>
+<text x="718.0" y="578.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">the week's best</text>
+<rect x="888" y="518.0" width="220" height="88" rx="16" fill="#2340FF" stroke="#2340FF" stroke-width="1"/>
+<text x="998.0" y="568.0" class="s" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">You approve</text>
+<rect x="1168" y="518.0" width="184" height="88" rx="16" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1"/>
+<text x="1260.0" y="556.0" class="s" font-size="17" font-weight="700" fill="#0D0D12" text-anchor="middle">Send</text>
+<text x="1260.0" y="578.0" class="s" font-size="13" fill="#6F6D68" text-anchor="middle">through Listmonk</text>
+<line x1="274" y1="562" x2="322" y2="562" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M318 556 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="554" y1="562" x2="602" y2="562" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M598 556 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="834" y1="562" x2="882" y2="562" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M878 556 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1114" y1="562" x2="1162" y2="562" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M1158 556 l8 6 l-8 6" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1250.0 402.0 V457.0 H158.0 V510.0" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152.0 506.0 l6 8 l6 -8" fill="none" stroke="#2340FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

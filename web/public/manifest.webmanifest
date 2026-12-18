@@ -1,0 +1,56 @@
+{
+  "id": "/",
+  "name": "Postroom",
+  "short_name": "Postroom",
+  "description": "Your own content studio: today's stories, drafts to review and what goes out when.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#F2F1EC",
+  "background_color": "#F2F1EC",
+  "user_preferences": {
+    "color_scheme_dark": { "theme_color": "#0C0C11", "background_color": "#0C0C11" }
+  },
+  "categories": ["productivity", "social", "news"],
+  "prefer_related_applications": false,
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "share_target": {
+    "action": "/share",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "The shortlist and what needs you",
+      "url": "/?source=shortcut",
+      "icons": [{ "src": "/icons/shortcut-today.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Queue",
+      "short_name": "Queue",
+      "description": "What goes out when",
+      "url": "/queue?source=shortcut",
+      "icons": [{ "src": "/icons/shortcut-queue.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Post review",
+      "short_name": "Review",
+      "description": "Open the post waiting for your approval",
+      "url": "/review?source=shortcut",
+      "icons": [{ "src": "/icons/shortcut-review.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ]
+}

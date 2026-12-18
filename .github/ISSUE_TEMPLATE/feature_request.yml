@@ -1,0 +1,33 @@
+name: Feature or idea
+description: Suggest a new source, platform, template or improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this let you do?
+      description: Describe the need first, then the idea.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New source
+        - New platform to publish to
+        - Writing or prompts
+        - Images and templates
+        - Web or phone app
+        - Install and operations
+        - Other
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Want to build it?
+      options:
+        - label: I'd like to work on this myself

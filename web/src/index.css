@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter-tight";
+
+/*
+ * Postroom identity: "press room". Paper and ink, a cobalt press field, a highlighter for what needs you.
+ * Light paper by day, ink by night (follows the phone). Pages use these tokens only, never raw hex.
+ */
+:root {
+  --paper: #f2f1ec;
+  --paper-2: #e9e7df;
+  --card: #ffffff;
+  --card-2: #f7f6f2;
+  --rule: #dcd9cf;
+  --rule-strong: #c4c0b3;
+  --ink: #0d0d12;
+  --ink-2: #33333d;
+  --muted: #6f6d68;
+  --faint: #9d9a92;
+  --cobalt: #2340ff;
+  --cobalt-deep: #1527b8;
+  --on-cobalt: #ffffff;
+  --hi: #e4ff3b;
+  --on-hi: #0d0d12;
+  --ok: #0f9d58;
+  --warn: #d98a00;
+  --danger: #ff3b30;
+  --shadow: 0 1px 0 rgb(13 13 18 / 0.06), 0 12px 32px -12px rgb(13 13 18 / 0.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0c0c11;
+    --paper-2: #14141b;
+    --card: #17171f;
+    --card-2: #1e1e28;
+    --rule: #2a2a35;
+    --rule-strong: #3a3a48;
+    --ink: #f2f1ec;
+    --ink-2: #cfcdc6;
+    --muted: #8f8d87;
+    --faint: #5f5e5a;
+    --cobalt: #4058ff;
+    --cobalt-deep: #2340ff;
+    --hi: #e4ff3b;
+    --ok: #3ddc84;
+    --warn: #ffb020;
+    --danger: #ff5a4f;
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.4), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  }
+}
+
+/* Window classes (see src/lib/layout.ts): below 600px is the phone and the Fold cover screen,
+ * 600 to 1023px the Fold inner screen (two panes, slim rail), 1024px and up the desktop. */
+@theme {
+  --breakpoint-fold: 37.5rem;
+}
+
+/* Foldable postures (Viewport Segments API). Ignored where not supported. */
+@custom-variant book (@media (horizontal-viewport-segments: 2));
+@custom-variant tabletop (@media (vertical-viewport-segments: 2));
+@custom-variant installed (@media (display-mode: standalone), (display-mode: fullscreen));
+
+@theme inline {
+  --color-bg: var(--paper);
+  --color-bg-2: var(--paper-2);
+  --color-panel: var(--card);
+  --color-panel-2: var(--card-2);
+  --color-panel-3: var(--paper-2);
+  --color-line: var(--rule);
+  --color-line-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--cobalt);
+  --color-accent-deep: var(--cobalt-deep);
+  --color-accent-ink: var(--on-cobalt);
+  --color-hi: var(--hi);
+  --color-hi-ink: var(--on-hi);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--cobalt);
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Archivo Variable", "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  /* Text boxes grow with what's in them, so a card never has its own scroll area inside the page. */
+  textarea {
+    field-sizing: content;
+    min-height: 3lh;
+    max-height: none;
+  }
+  html {
+    color-scheme: light dark;
+    background: var(--color-bg);
+    /* Feel like an app: no grey tap flash, no double-tap zoom, no font boosting. */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  #root {
+    min-height: 100dvh;
+  }
+  /* The app has its own pull to refresh; the browser's would reload the whole page. */
+  body {
+    overscroll-behavior-y: none;
+  }
+  /* App chrome is not text to select or long-press. */
+  nav,
+  button,
+  [role="tab"],
+  [role="tablist"],
+  .chrome {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+  input[type="range"] {
+    accent-color: var(--color-accent);
+  }
+  input[type="checkbox"] {
+    accent-color: var(--color-accent);
+  }
+}
+
+/* Rendered Markdown (preview, research notes, newsletter) */
+.prose-pr {
+  color: var(--color-ink-2);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.prose-pr h1,
+.prose-pr h2,
+.prose-pr h3,
+.prose-pr h4 {
+  color: var(--color-ink);
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+  letter-spacing: -0.01em;
+}
+.prose-pr h1 {
+  font-size: 1.6rem;
+}
+.prose-pr h2 {
+  font-size: 1.25rem;
+}
+.prose-pr h3 {
+  font-size: 1.05rem;
+}
+.prose-pr > :first-child {
+  margin-top: 0;
+}
+.prose-pr p,
+.prose-pr ul,
+.prose-pr ol,
+.prose-pr blockquote,
+.prose-pr pre {
+  margin: 0 0 1em;
+}
+.prose-pr ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+.prose-pr ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+.prose-pr li {
+  margin: 0.25em 0;
+}
+.prose-pr a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-pr strong {
+  color: var(--color-ink);
+}
+.prose-pr code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-panel-3);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.prose-pr pre {
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+}
+.prose-pr pre code {
+  background: none;
+  padding: 0;
+}
+.prose-pr blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1em;
+  color: var(--color-muted);
+}
+.prose-pr hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 1.5em 0;
+}
+.prose-pr img {
+  border-radius: 8px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-toast {
+  animation: toast-in 160ms ease-out;
+}
+
+/* ------------------------------------------------------------------ two panes
+ * List and detail side by side on the Fold inner screen, one column on the cover screen.
+ * .pane-side is the detail pane: it stays in view and scrolls on its own. */
+:root {
+  --content-left: 0px;
+}
+@media (min-width: 600px) {
+  :root {
+    --content-left: calc(5rem + 1.5rem + env(safe-area-inset-left));
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --content-left: calc(5rem + 2rem + env(safe-area-inset-left));
+  }
+}
+.panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.75rem;
+    align-items: start;
+  }
+  .panes > .pane-side {
+    position: sticky;
+    top: calc(env(safe-area-inset-top) + 1rem);
+    max-height: calc(100dvh - 2rem - env(safe-area-inset-top));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+/* Half folded like a book: the split sits on the hinge, nothing is drawn across it. */
+@media (horizontal-viewport-segments: 2) {
+  .panes {
+    grid-template-columns: max(16rem, calc(env(viewport-segment-right 0 0) - var(--content-left) - 1rem)) minmax(0, 1fr);
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 2rem);
+  }
+}
+/* Half open like a laptop (tabletop): the main pane stays in the top half, details scroll below the hinge. */
+@media (vertical-viewport-segments: 2) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panes > .pane-main {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    max-height: env(viewport-segment-height 0 0);
+    overflow-y: auto;
+    background: var(--color-bg);
+  }
+  .panes > .pane-side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-top: calc(env(viewport-segment-top 1 0) - env(viewport-segment-bottom 0 0));
+  }
+}
+
+/* ---------------------------------------------------------------- site look
+ * The blog preview, drawn the way a typical personal blog draws an article: oklch colour tokens, type
+ * scale, 740px column, accent teal, banner fading into the page, the date in the accent with a notch, a
+ * reading time, and MDX headings drawn one level down. Gotham is used when the device has it, otherwise a
+ * fallback stack. Follows light or dark like the site does. Change these tokens to match your own blog. */
+.site-look {
+  --s-accent: oklch(84.42% 0.19 202.24);
+  --s-bg: oklch(96.12% 0 0);
+  --s-text: oklch(0% 0 0);
+  --s-primary: oklch(0% 0 0);
+  --s-body: color-mix(in lab, var(--s-text) 75%, transparent);
+  --s-light: color-mix(in lab, var(--s-text) 55%, transparent);
+  --s-font: Gotham, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --s-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: var(--s-bg);
+  color: var(--s-text);
+  font-family: var(--s-font);
+  font-weight: 400;
+  container-type: inline-size;
+}
+@media (prefers-color-scheme: dark) {
+  .site-look {
+    --s-bg: oklch(17.76% 0 0);
+    --s-text: oklch(100% 0 0);
+    --s-primary: var(--s-accent);
+    --s-body: color-mix(in lab, var(--s-text) 80%, transparent);
+    --s-light: color-mix(in lab, var(--s-text) 60%, transparent);
+  }
+}
+.site-look .s-banner {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.site-look .s-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.site-look .s-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(in lab to bottom, transparent 45%, var(--s-bg) 100%);
+}
+.site-look .s-head { max-width: 740px; margin: -12cqi auto 0; padding: 0 6cqi; position: relative; }
+.site-look .s-date { display: flex; align-items: center; gap: 12px; color: var(--s-primary); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; }
+.site-look .s-date::before { content: ""; width: 28px; height: 2px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 0); }
+.site-look .s-title { margin-top: 14px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-size: clamp(28px, 9cqi, 80px); }
+.site-look .s-time { display: flex; align-items: center; gap: 12px; margin-top: 18px; color: var(--s-light); font-size: 13px; font-family: var(--s-mono); }
+.site-look .s-time::after { content: ""; flex: 1; height: 1px; background: color-mix(in lab, var(--s-text) 20%, transparent); }
+.site-look .s-body { max-width: 740px; margin: 0 auto; padding: 6cqi 6cqi 8cqi; color: var(--s-body); font-size: clamp(16px, 3.4cqi, 20px); line-height: 1.7; }
+.site-look .s-body > * + * { margin-top: 1.2em; }
+/* MDX headings paint one level down on the site: ## looks like an H3, ### like an H4. */
+.site-look .s-body h1 { color: var(--s-text); font-weight: 500; line-height: 1.1; font-size: clamp(28px, 6.5cqi, 38px); margin-top: 1.8em; }
+.site-look .s-body h2 { color: var(--s-text); font-weight: 500; line-height: 1.1; font-size: clamp(26px, 5.8cqi, 38px); margin-top: 1.8em; }
+.site-look .s-body h3 { color: var(--s-text); font-weight: 500; line-height: 1.15; font-size: clamp(20px, 4.4cqi, 28px); margin-top: 1.6em; }
+.site-look .s-body h4 { color: var(--s-text); font-weight: 500; font-size: 20px; margin-top: 1.4em; }
+.site-look .s-body a { color: var(--s-text); text-decoration: underline; text-decoration-color: var(--s-accent); text-underline-offset: 0.2em; }
+.site-look .s-body strong { color: var(--s-text); font-weight: 700; }
+.site-look .s-body blockquote { border-left: 2px solid var(--s-accent); padding-left: 1.2em; margin: 2em 0; color: var(--s-light); }
+.site-look .s-body code { font-family: var(--s-mono); font-size: 0.9em; background: color-mix(in lab, var(--s-text) 8%, transparent); padding: 0.1em 0.3em; clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px)); }
+.site-look .s-body pre { font-family: var(--s-mono); font-size: 14px; line-height: 1.6; background: color-mix(in lab, var(--s-text) 6%, transparent); padding: 1.2em 6cqi; margin-left: -6cqi; margin-right: -6cqi; overflow-x: auto; }
+.site-look .s-body pre code { background: none; padding: 0; clip-path: none; }
+.site-look .s-body ul { list-style: disc; padding-left: 1.3em; }
+.site-look .s-body ol { list-style: decimal; padding-left: 1.3em; }
+.site-look .s-body li + li { margin-top: 0.4em; }
+.site-look .s-body hr { border: 0; height: 1px; background: color-mix(in lab, var(--s-text) 20%, transparent); margin: 2.5em 0; }
+.site-look .s-body img { width: calc(100% + 12cqi); max-width: none; margin: 2.5em -6cqi; }
+.site-look .s-body table { width: 100%; font-size: 0.85em; border-collapse: collapse; }
+.site-look .s-body th, .site-look .s-body td { border-bottom: 1px solid color-mix(in lab, var(--s-text) 15%, transparent); padding: 0.5em 0.4em; text-align: left; }
+
+/* Bottom tab bar: dark smoked glass in both themes. The page shows through, blurred and dimmed. */
+.smoked-glass {
+  color: #f2f1ec;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 60%),
+    rgb(12 12 18 / 0.76);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5) brightness(0.8);
+  backdrop-filter: blur(22px) saturate(1.5) brightness(0.8);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 12px 32px -10px rgb(0 0 0 / 0.55),
+    0 2px 8px rgb(0 0 0 / 0.2);
+}
+@media (prefers-color-scheme: dark) {
+  .smoked-glass {
+    background:
+      linear-gradient(to bottom, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 60%),
+      rgb(28 28 38 / 0.55);
+    border-color: rgb(255 255 255 / 0.12);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .smoked-glass {
+    background: rgb(18 18 25 / 0.94);
+  }
+}
+
+/* Highlighter marks on story summaries (components/Marked.tsx): a slightly uneven marker stroke behind the
+   words, swept in left to right once. Text on the mark stays dark in both themes. */
+mark.marker {
+  color: var(--on-hi);
+  background-color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--hi) 0%, transparent) 0,
+    color-mix(in srgb, var(--hi) 88%, transparent) 0.25em,
+    color-mix(in srgb, var(--hi) 72%, transparent) 70%,
+    color-mix(in srgb, var(--hi) 92%, transparent) calc(100% - 0.25em),
+    color-mix(in srgb, var(--hi) 0%, transparent) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 78%;
+  background-position: 0 62%;
+  padding: 0 0.18em;
+  margin: 0 -0.06em;
+  border-radius: 0.3em 0.15em 0.35em 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: marker-sweep 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes marker-sweep {
+  from {
+    background-size: 0% 78%;
+  }
+  to {
+    background-size: 100% 78%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  mark.marker {
+    animation: none;
+  }
+}

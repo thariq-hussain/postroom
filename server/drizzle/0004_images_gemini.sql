@@ -1,0 +1,1 @@
+UPDATE "settings" SET "value" = jsonb_set("value", '{image}', '{"provider":"gemini","model":"gemini-nano-banana-2.1"}'::jsonb), "updated_at" = now() WHERE "key" = 'models' AND "value"->'image'->>'provider' = 'openai';

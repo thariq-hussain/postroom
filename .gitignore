@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+*.log
+media/
+backups/
+.pgdata/
+web/dist-preview/
+web/dist-demo/
+*.whl
+*.tsbuildinfo
+web/public/app/
+twa/
+data/

@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+web/dist-demo
+web/dist-preview
+.git
+.env
+media
+backups
+docs
